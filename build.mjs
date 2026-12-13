@@ -26,20 +26,31 @@ const products = `<section class="menu wrap"><h1 class="title">餃子餐牌</h1>
 <div class="menuGrid"><div><h2>五款口味</h2><ul>${flavours.map(f=>`<li>${f}</li>`).join('')}</ul><h2>烹調方式</h2><p>水餃　／　煎餃</p></div>
 <div><h2>份量及價錢 <small>港幣 HKD</small></h2>${list}</div></div></section>${location}`
 const about = `<section class="wrap hero about"><div><div class="eyebrow">關於我們</div><h1>紅磡的<span>肥貓餃子</span></h1><p>我哋係肥貓餃子，<br>喺紅磡差館里賣餃子。</p><p>鍾意香脆嘅，可以揀煎餃。想食得清淡啲，就試吓水餃。第一次嚟，不妨由六隻淨餃子開始，搵出你最鍾意嘅口味。</p>${menuLink}</div>${cat}</section>${location}`
+const missing = `<section class="missing wrap">
+<img src="/assets/lost-cat.svg" width="600" height="292" alt="404">
+<h1>搵唔到呢一頁</h1>
+<p>網址可能打錯咗，或者呢一頁已經搬走咗。</p>
+<div class="actions"><a class="button" href="/">返回首頁</a><a href="/products/">查看餐牌 ${arrow}</a></div>
+</section>`
 const pages = [['','首頁',home],['products','餃子餐牌',products],['about','關於我們',about]]
 const pagePath = slug => slug ? `/${slug}/` : '/'
 await cp('assets','dist/assets',{recursive:true})
-for (const [slug,title,content] of pages) {
+function renderPage(slug,title,content) {
   const nav = pages.map(([key,label])=>`<a href="${pagePath(key)}" ${slug===key?'aria-current="page"':''}>${label}</a>`).join('')
-  await mkdir('dist/'+slug,{recursive:true})
-  await writeFile(`dist/${slug}/index.html`,`<!doctype html>
+  return `<!doctype html>
 <html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}｜肥貓餃子 紅磡店</title>
 <meta name="description" content="紅磡肥貓餃子｜${title}。五款餃子口味，水餃、煎餃任揀。${address}。">
 <link rel="icon" href="/assets/logo.svg"><link rel="stylesheet" href="/assets/site.css"></head>
 <body><header><div class="wrap">${logo}<nav aria-label="主要導覽">${nav}</nav><a class="button" href="${map}">${pin} 前往小店</a></div></header>
-<main>${content}</main><footer><div class="wrap">${logo}<small>© 肥貓餃子</small></div></footer></body></html>`)
+<main>${content}</main><footer><div class="wrap">${logo}<small>© 肥貓餃子</small></div></footer></body></html>`
 }
+
+for (const [slug,title,content] of pages) {
+  await mkdir('dist/'+slug,{recursive:true})
+  await writeFile(`dist/${slug}/index.html`,renderPage(slug,title,content))
+}
+await writeFile('dist/404.html',renderPage(null,'404 搵唔到呢一頁',missing))
 
 const entries = pages.map(([slug]) => {
   const url = new URL(pagePath(slug), site).href.replaceAll('&', '&amp;')

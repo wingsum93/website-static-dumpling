@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 292" fill="#fff6de" stroke="#442419" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <path id="four" fill="#c63e20" fill-rule="evenodd" stroke="none" d="M89 70Q95 61 106 61H131Q144 61 144 74V170H154Q165 170 165 182V195Q165 206 154 206H144V228Q144 240 132 240H111Q99 240 99 228V206H24Q11 206 11 193V180Q11 172 16 165ZM99 117L60 170H99Z"/>
+    <path id="star" fill="#f5ab36" stroke="none" d="M0-18Q3-3 15 0Q3 3 0 18Q-3 3-15 0Q-3-3 0-18"/>
+    <g id="paw">
+      <path d="M-20 0C-20-29 20-29 20 0C20 27-20 27-20 0Z"/>
+      <path d="M-7 16v-7m14 7v-7" stroke-width="3"/>
+    </g>
+  </defs>
+  <ellipse cx="300" cy="270" rx="111" ry="11" fill="#ffe5bf" stroke="none"/>
+  <use href="#four" transform="rotate(-5 90 180)"/>
+  <use href="#four" transform="translate(424) rotate(5 90 180)"/>
+  <use href="#star" x="52" y="56"/>
+  <use href="#star" x="503" y="45"/>
+  <use href="#star" x="466" y="242"/>
+  <use href="#star" x="157" y="256"/>
+  <g transform="rotate(-7 300 116)">
+    <path fill="#ffa347" d="M210 101Q200 4 256 55Q300 40 344 55Q400 4 390 101C449 209 151 209 210 101Z"/>
+    <path fill="#fa8463" stroke="none" d="M221 82Q215 42 242 62ZM379 82Q385 42 358 62Z"/>
+    <path stroke="none" d="M211 137Q270 150 289 104Q300 79 311 104Q330 150 389 137Q366 176 300 175Q234 176 211 137"/>
+    <path d="M278 52l4 12m18-14v19m22-17-4 12" stroke-width="8"/>
+    <g fill="#442419" stroke="none">
+      <ellipse cx="257" cy="105" rx="10" ry="13"/><ellipse cx="343" cy="105" rx="10" ry="13"/>
+      <circle cx="254" cy="101" r="3" fill="white"/><circle cx="340" cy="101" r="3" fill="white"/>
+      <path d="M293 116Q291 110 300 110T307 116L300 122Z"/>
+      <ellipse cx="239" cy="125" rx="12" ry="6" fill="#f58259"/><ellipse cx="361" cy="125" rx="12" ry="6" fill="#f58259"/>
+    </g>
+    <path fill="none" stroke-width="4" d="M288 121q7 7 12-2q5 9 12 2M186 113l31 7m-30 16 30-5m196-18-30 7m30 16-30-5"/>
+  </g>
+  <path stroke="#c63e20" stroke-width="9" fill="none" d="M383 25c-1-19 32-18 27 0-2 8-14 8-14 18m0 16v1"/>
+  <!-- Bamboo steamer -->
+  <path fill="#efa34c" d="M194 185v47c0 49 212 49 212 0v-47Z"/>
+  <path fill="none" stroke="#aa5624" stroke-width="3" d="M196 219c9 43 199 43 208 0m-154 15v11m103-12v11"/>
+  <ellipse fill="#ffda87" cx="300" cy="185" rx="111" ry="40"/>
+  <ellipse fill="#ac5728" cx="300" cy="185" rx="96" ry="27" stroke-width="4"/>
+  <path d="M243 186Q234 172 250 164Q250 148 266 148Q272 133 287 138Q298 122 313 137Q333 133 337 149Q353 148 354 165Q370 181 353 191Q307 210 254 195Z"/>
+  <path fill="none" stroke-width="4" d="M250 164q8-3 15 6m1-22q9 0 14 12m7-22q9 2 10 15m16-16q7 8 5 18m19-6q5 6 3 15"/>
+  <use href="#paw" transform="translate(220 166) rotate(-14)"/>
+  <use href="#paw" transform="translate(380 166) rotate(14)"/>
+</svg>

@@ -25,7 +25,7 @@
 
 ## 開發與部署
 
-網站以 Node.js 產生三個靜態頁面，毋須安裝 npm 套件。
+網站以 Node.js 產生三個內容頁面及一個靜態 404 錯誤頁面，毋須安裝 npm 套件。
 
 開發及建置使用 [Node.js 24.x 最新版本](https://nodejs.org/dist/latest-v24.x/)。如已安裝 nvm，可在專案根目錄執行以下指令，按 `.nvmrc` 安裝並切換版本。
 
@@ -46,6 +46,12 @@ npm run build
 ```
 
 將 `dist/` 內的所有檔案及子目錄複製至 Nginx 的網站根目錄，保留目錄結構，並以 `index.html` 為預設首頁。正式環境毋須執行 Node.js 服務。
+
+在 Nginx 的 `server` 區塊加入以下設定，讓無效網址顯示自訂頁面並保留 HTTP 404 狀態碼。
+
+```nginx
+error_page 404 /404.html;
+```
 
 ## 維護
 

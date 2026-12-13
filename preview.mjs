@@ -10,6 +10,7 @@ createServer(async (req, res) => {
     const data = await readFile('dist' + path)
     res.writeHead(200, { 'Content-Type': types[path.split('.').pop()] }).end(data)
   } catch {
-    res.writeHead(404).end('Not found')
+    const page = await readFile('dist/404.html').catch(() => 'Not found')
+    res.writeHead(404, { 'Content-Type': types.html }).end(page)
   }
 }).listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port))
