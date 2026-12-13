@@ -1,0 +1,6 @@
+{
+  "name": "website-static-dumpling",
+  "private": true,
+  "engines": { "node": "24.x" },
+  "scripts": { "build": "node build.mjs", "start": "npm run build && node preview.mjs" }
+}
