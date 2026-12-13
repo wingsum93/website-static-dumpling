@@ -1,10 +1,9 @@
 import { cp, mkdir, writeFile } from 'node:fs/promises'
 
-const site = new URL(process.env.SITE_URL || `http://127.0.0.1:${process.env.PORT || 3000}`)
+const site = new URL(process.env.SITE_URL || 'https://dumpling.fatboytech.org')
 if (!['http:', 'https:'].includes(site.protocol) || site.href !== site.origin + '/') {
   throw new Error('SITE_URL must be an HTTP(S) origin without a path, credentials, query or fragment')
 }
-if (!process.env.SITE_URL) console.warn('Using local URLs. Set SITE_URL before deploying.')
 
 const address = '香港九龍紅磡差館里 21–27 號富業大廈 5 號舖'
 const map = 'https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(address)

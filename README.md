@@ -39,10 +39,10 @@ npm start
 
 建置會根據頁面清單產生 `dist/sitemap.xml`。同時產生的 `dist/robots.txt` 允許搜尋器抓取所有頁面，並列出網站地圖網址。
 
-正式部署前，請將下方示例網址替換為實際網站的根網址（包括通訊協定，不含子目錄）。未設定 `SITE_URL` 時，建置會使用本機預覽網址。
+建置預設使用正式網址 [https://dumpling.fatboytech.org](https://dumpling.fatboytech.org)。如需部署至其他網域，可透過 `SITE_URL` 指定根網址。
 
 ```sh
-SITE_URL=https://example.com npm run build
+npm run build
 ```
 
 將 `dist/` 內的所有檔案及子目錄複製至 Nginx 的網站根目錄，保留目錄結構，並以 `index.html` 為預設首頁。正式環境毋須執行 Node.js 服務。
